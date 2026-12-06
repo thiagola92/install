@@ -91,6 +91,12 @@ winget uninstall --name "Outlook for Windows"
 :: avoid uninstalling
 :: "Game Bar": microsoft tries to open every time you open a game (and it fails if is uninstalled)
 
+:: create projects directory
+md %USERPROFILE%\Projects
+
+:: pin to quick access in file explorer
+powershell -NoProfile -Command "(New-Object -ComObject Shell.Application).Namespace('%USERPROFILE%\Projects').Self.InvokeVerb('pintohome')"
+
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 :: PROGRAMMING TOOLS
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -168,16 +174,13 @@ pip install SCons
 
 :: text editor
 winget install --id zyedidia.micro
-if not exist %USERPROFILE%\.config (md .config)
-if not exist %USERPROFILE%\.config (move .config %USERPROFILE%)
-if not exist %USERPROFILE%\.config\micro (md micro)
-if not exist %USERPROFILE%\.config\micro (move micro %USERPROFILE%\.config)
+if not exist %USERPROFILE%\.config (md %USERPROFILE%\.config)
+if not exist %USERPROFILE%\.config\micro (md %USERPROFILE%\.config\micro)
 copy %CONFIG%\micro\settings.json %USERPROFILE%\.config\micro
 
 :: shell
 winget install --id nushell
-if not exist %USERPROFILE%\AppData\Roaming\nushell (md nushell)
-if not exist %USERPROFILE%\AppData\Roaming\nushell (move nushell %USERPROFILE%\AppData\Roaming)
+if not exist %USERPROFILE%\AppData\Roaming\nushell (md %USERPROFILE%\AppData\Roaming\nushell)
 copy %CONFIG%\nushell\config.nu %USERPROFILE%\AppData\Roaming\nushell
 
 :: rgb
@@ -236,10 +239,8 @@ del "%userprofile%\Desktop\GIMP 3.*.lnk"
 :: image draw
 winget install --id Inkscape.Inkscape
 del "C:\Users\Public\Desktop\Inkscape.lnk"
-if not exist %USERPROFILE%\AppData\Roaming\inkscape (md inkscape)
-if not exist %USERPROFILE%\AppData\Roaming\inkscape (move inkscape %USERPROFILE%\AppData\Roaming)
-if not exist %USERPROFILE%\AppData\Roaming\inkscape\templates (md templates)
-if not exist %USERPROFILE%\AppData\Roaming\inkscape\templates (move templates %USERPROFILE%\AppData\Roaming\inkscape)
+if not exist %USERPROFILE%\AppData\Roaming\inkscape (md %USERPROFILE%\AppData\Roaming\inkscape)
+if not exist %USERPROFILE%\AppData\Roaming\inkscape\templates (md %USERPROFILE%\AppData\Roaming\inkscape\templates)
 copy %CONFIG%\inkscape\preferences.xml %USERPROFILE%\AppData\Roaming\inkscape
 copy %CONFIG%\inkscape\default.svg %USERPROFILE%\AppData\Roaming\inkscape\templates
 
@@ -264,10 +265,8 @@ del "C:\Users\Public\Desktop\OBS Studio.lnk"
 
 :: shell prompt
 winget install --id Starship.Starship
-if not exist %USERPROFILE%\.config (md .config)
-if not exist %USERPROFILE%\.config (move .config %USERPROFILE%)
-if not exist %USERPROFILE%\.config\starship (md starship)
-if not exist %USERPROFILE%\.config\starship (move starship %USERPROFILE%\.config)
+if not exist %USERPROFILE%\.config (md %USERPROFILE%\.config)
+if not exist %USERPROFILE%\.config\starship (md %USERPROFILE%\.config\starship)
 copy %CONFIG%\starship\starship.toml %USERPROFILE%\.config\starship
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
