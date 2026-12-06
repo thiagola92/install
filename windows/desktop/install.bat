@@ -96,7 +96,6 @@ winget uninstall --name "Outlook for Windows"
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :: version control
-:: TODO: fix user.name and user.email
 winget install Git.Git
 git config --global init.defaultBranch main
 git config --global user.name %USERNAME%
@@ -159,6 +158,9 @@ winget install --id GoLang.Go
 :: all-in-one
 :: NOTE: Add "C:\Program Files\LLVM\bin" to path later
 winget install --id LLVM.LLVM
+
+:: build
+pip install SCons
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 :: TERMINAL TOOLS
