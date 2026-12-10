@@ -114,7 +114,9 @@ git config --global gpg.format ssh;
 git config --global commit.gpgsign true;
 
 # text editor
-sudo curl -f https://zed.dev/install.sh | sh
+sudo curl -f https://zed.dev/install.sh | sh;
+mkdir -p $HOME/.config/zed;
+cp $CONFIG/zed/settings.json $HOME/.config/zed/settings.json;
 
 # dev toolbox
 sudo flatpak install -y flathub me.iepure.devtoolbox;
